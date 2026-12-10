@@ -12,7 +12,7 @@ const yearsOfExperience = getYearsOfExperience();
 
 const {
   title = 'Evgeny Mironenko — Staff Software Engineer',
-  description = `Staff Software Engineer based in Amsterdam, Netherlands. ${yearsOfExperience}+ years building AI & GraphRAG knowledge platforms, Backstage developer portals, SLO reliability systems, and full-stack software.`,
+  description = `Staff Software Engineer in Amsterdam with ${yearsOfExperience}+ years building products and platforms, including Miro’s internal AI knowledge platform. Open to freelance (ZZP) contracts and Staff+ roles.`,
   canonical = 'https://miron4dev.com/',
   ogImage = 'https://miron4dev.com/me.jpg',
 } = Astro.props;
@@ -21,6 +21,7 @@ const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Evgeny Mironenko',
+  alternateName: 'Evgenii Mironenko',
   url: 'https://miron4dev.com',
   jobTitle: 'Staff Software Engineer',
   worksFor: {

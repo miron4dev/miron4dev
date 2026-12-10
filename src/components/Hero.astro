@@ -16,7 +16,9 @@ const yearsOfExperience = getYearsOfExperience();
           <strong><span data-exp-years>{yearsOfExperience}</span>+ years</strong> of experience.
           At <strong>Miro</strong>, I built Miro’s internal knowledge and agent platform
           (300+ monthly active users) and led engineering platform initiatives spanning 70+ teams.
-          I’m also open to select independent consulting work.
+        </p>
+        <p class="hero-availability">
+          <strong>Open to freelance (ZZP) contracts and Staff+ roles</strong> · No visa sponsorship needed
         </p>
         <div class="hero-actions">
           <a href="mailto:miron4dev@gmail.com" class="btn-ink">miron4dev@gmail.com</a>
@@ -85,6 +87,21 @@ const yearsOfExperience = getYearsOfExperience();
   }
 
   .hero-lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-availability {
+    display: inline-block;
+    background: var(--bg-subtle);
+    border-left: 2px solid var(--accent);
+    padding: 0.55rem 0.9rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.925rem;
+    line-height: 1.55;
+  }
+
+  .hero-availability strong {
     color: var(--ink);
     font-weight: 600;
   }
