@@ -21,7 +21,7 @@ const cases: CaseNote[] = [
   {
     category: 'Internal AI & Knowledge Platform',
     title: 'Miro Digital Twin (“Company Brain”)',
-    body: 'Created and led Miro Digital Twin (Python backend) and built its React UI in Miro — also used via a Slack bot and Miro AI’s Knowledge Base. Chose <strong>GraphRAG on AWS Neptune</strong> for relationship-heavy sources (Jira, GitHub, Backstage, incident.io, docs) and <strong>live MCP</strong> for large, fast-changing, or permissioned ones (Confluence, Slack, Snowflake, Miro, Glean). Designed and built its evaluation framework (golden test suite, LLM-as-judge, accuracy/cost/latency, OpenTelemetry traces) to score answers and triage against the baseline offline and in production.',
+    body: 'Created Miro Digital Twin (Python backend) as its technical lead, and built its React UI in Miro — also used via a Slack bot and Miro AI’s Knowledge Base. Chose <strong>GraphRAG on AWS Neptune</strong> for relationship-heavy sources (Jira, GitHub, Backstage, incident.io, docs) and <strong>live MCP</strong> for large, fast-changing, or permissioned ones (Confluence, Slack, Snowflake, Miro, Glean). Designed and built its evaluation framework (golden test suite, LLM-as-judge, accuracy/cost/latency, OpenTelemetry traces) to score answers and triage against the baseline offline and in production.',
     callout: {
       lead: 'Example use case — LLM triage:',
       text: 'One of several workflows built on Digital Twin, lifting routing accuracy from <strong>60% → 89%</strong> and cutting cost/ticket from <strong>~$0.50 → ~$0.20</strong> vs. an LLM + vector-store baseline; ~1,500 reports/month reach the owning team as ready Jira tickets in ~30s.',
