@@ -1,4 +1,6 @@
 ---
+import { getYearsOfExperience } from '../utils/dates';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -6,9 +8,11 @@ export interface Props {
   ogImage?: string;
 }
 
+const yearsOfExperience = getYearsOfExperience();
+
 const {
-  title = 'Evgeny Mironenko — Staff Software Engineer & Independent Consultant',
-  description = 'Staff Software Engineer and independent consultant based in Amsterdam, Netherlands. 13+ years building AI/GraphRAG knowledge platforms, developer portals, and large-scale distributed systems.',
+  title = 'Evgeny Mironenko — Staff Software Engineer',
+  description = `Staff Software Engineer based in Amsterdam, Netherlands. ${yearsOfExperience}+ years building AI & GraphRAG knowledge platforms, Backstage developer portals, SLO reliability systems, and full-stack software.`,
   canonical = 'https://miron4dev.com/',
   ogImage = 'https://miron4dev.com/me.jpg',
 } = Astro.props;
@@ -18,7 +22,11 @@ const personSchema = {
   '@type': 'Person',
   name: 'Evgeny Mironenko',
   url: 'https://miron4dev.com',
-  jobTitle: 'Staff Software Engineer & Independent Software Consultant',
+  jobTitle: 'Staff Software Engineer',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Miro',
+  },
   description,
   email: 'mailto:miron4dev@gmail.com',
   image: ogImage,
@@ -30,16 +38,13 @@ const personSchema = {
   knowsAbout: [
     'GraphRAG',
     'AWS Neptune',
-    'Amazon Bedrock',
     'MCP Protocol',
+    'Amazon Bedrock',
     'LLM Evaluation',
-    'AI Agents',
-    'Platform Engineering',
     'Backstage',
+    'Platform Engineering',
     'SLOs & Reliability Engineering',
     'OpenTelemetry',
-    'Large-Scale Distributed Systems',
-    'Technical Leadership',
     'Go',
     'TypeScript',
     'Java',
@@ -48,52 +53,21 @@ const personSchema = {
     'React',
     'Node.js',
     'Spring Boot',
+    'gRPC',
     'AWS',
     'Kubernetes',
     'Kafka',
   ],
-  alumniOf: {
-    '@type': 'EducationalOrganization',
-    name: 'Herzen State University',
-  },
   sameAs: [
     'https://www.linkedin.com/in/miron4dev',
-    'https://github.com/miron4dev',
   ],
-};
-
-const serviceSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Evgeny Mironenko — Independent Software Consultant',
-  url: 'https://miron4dev.com',
-  founder: { '@type': 'Person', name: 'Evgeny Mironenko' },
-  areaServed: {
-    '@type': 'Country',
-    name: 'Netherlands',
-  },
-  serviceType: [
-    'AI/LLM Integration & Evaluation',
-    'GraphRAG & MCP Knowledge Systems',
-    'Platform Engineering & Developer Portals',
-    'Reliability & SLO Engineering',
-    'Software Architecture Consulting',
-    'Technical Leadership',
-  ],
-  priceRange: '€€€',
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'Customer Service',
-    email: 'miron4dev@gmail.com',
-  },
 };
 ---
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -101,7 +75,6 @@ const serviceSchema = {
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" href="/logo.png" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -114,7 +87,6 @@ const serviceSchema = {
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@miron4dev" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -123,30 +95,31 @@ const serviceSchema = {
     <meta name="geo.region" content="NL-NH" />
     <meta name="geo.placename" content="Amsterdam" />
 
-    <!-- Fonts preconnect -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
   </head>
   <body>
     <slot />
 
-    <!-- Scroll-reveal script -->
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const expYears = currentYear - 2013 - (now.getMonth() < 4 ? 1 : 0);
+
+      document.querySelectorAll('[data-current-year]').forEach((el) => {
+        el.textContent = String(currentYear);
+      });
+      document.querySelectorAll('[data-exp-years]').forEach((el) => {
+        el.textContent = String(expYears);
+      });
     </script>
   </body>
 </html>

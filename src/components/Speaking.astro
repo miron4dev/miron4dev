@@ -1,0 +1,91 @@
+---
+const awsBlogUrl =
+  'https://aws.amazon.com/de/blogs/machine-learning/how-miro-uses-amazon-bedrock-to-boost-software-bug-routing-accuracy-and-improve-time-to-resolution-from-days-to-hours/';
+---
+<section id="speaking" class="section">
+  <div class="container">
+    <h2 class="section-kicker section-heading">Speaking &amp; Writing</h2>
+
+    <div class="speaking-list">
+        <div class="speaking-row">
+          <div>
+            <a
+              href={awsBlogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="editorial-link speaking-link"
+            >
+              How Miro uses Amazon Bedrock to boost software bug routing accuracy ↗
+            </a>
+            <p class="speaking-desc">
+              Earlier Amazon Bedrock bug-routing system at Miro (separate from — and later outperformed by — Miro Digital Twin).
+            </p>
+          </div>
+          <span class="speaking-meta mono">AWS ML Blog</span>
+        </div>
+
+        <div class="speaking-row speaking-divider">
+          <div>
+            <div class="speaking-title">Google Workspace Developer Summit</div>
+            <p class="speaking-desc">
+              Co-presented with Google on embedding Miro into Google Workspace and Google Meet.
+            </p>
+          </div>
+          <span class="speaking-meta mono">Amsterdam</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .speaking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .speaking-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .speaking-divider {
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .speaking-link {
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .speaking-title {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .speaking-desc {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+
+  .speaking-meta {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .speaking-row {
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>
