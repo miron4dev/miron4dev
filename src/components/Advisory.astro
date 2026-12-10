@@ -1,0 +1,112 @@
+---
+const areas = [
+  {
+    title: 'AI Engineering & Evals',
+    description:
+      'GraphRAG, AWS Neptune, MCP, Amazon Bedrock, golden test suites, LLM-as-judge, and OpenTelemetry traces.',
+  },
+  {
+    title: 'Platform & Reliability',
+    description:
+      'Backstage software catalogs, service and monolith ownership, SLO-based alerting, and 24/7 on-call setups.',
+  },
+  {
+    title: 'Full-Stack Systems',
+    description:
+      'Go, TypeScript, Java, Kotlin, Python, SQL, React, Node.js, Spring Boot, and gRPC.',
+  },
+  {
+    title: 'Cloud & Data Infrastructure',
+    description:
+      'AWS, Kubernetes, Docker, Kafka, Postgres, ClickHouse, Argo CD, and CI/CD.',
+  },
+];
+---
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-kicker section-heading">Advisory</h2>
+
+    <div class="advisory-grid">
+          {areas.map(({ title, description }) => (
+            <div>
+              <h3 class="advisory-title">{title}</h3>
+              <p class="advisory-desc">{description}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="contact-box">
+          <div>
+            <h3 class="contact-title serif">Let’s talk</h3>
+            <p class="contact-desc">
+              Working on a platform, reliability, or AI system and want a second pair of eyes? Happy to grab coffee in Amsterdam or jump on a call.
+            </p>
+          </div>
+          <a href="mailto:miron4dev@gmail.com" class="btn-ink contact-btn">Send Email</a>
+        </div>
+  </div>
+</section>
+
+<style>
+  .advisory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .advisory-title {
+    font-size: 0.925rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.35rem;
+  }
+
+  .advisory-desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .contact-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .contact-title {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin-bottom: 0.35rem;
+  }
+
+  .contact-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 440px;
+  }
+
+  .contact-btn {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .advisory-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .contact-box {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.25rem;
+      gap: 1rem;
+    }
+  }
+</style>

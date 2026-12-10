@@ -1,202 +1,131 @@
 ---
-const jobs = [
+interface Role {
+  period: string;
+  company: string;
+  title: string;
+  location: string;
+  summary: string;
+}
+
+const roles: Role[] = [
   {
+    period: 'Jul 2025 — Present',
     company: 'Miro',
-    role: 'Staff Software Engineer (Jul 2025 — Present) · Senior Software Engineer (Oct 2021 — Jul 2025)',
-    period: 'Oct 2021 — Present',
-    location: 'Amsterdam, Netherlands',
-    current: true,
-    highlights: [
-      'Created and led Miro Digital Twin (Python backend), an internal "company brain" with 300+ MAU (~50% of its ~600-person core audience across product, engineering, design, analytics, and marketing); built its React UI in Miro, also accessed via a Slack bot and Miro AI\'s Knowledge Base.',
-      'Architected a hybrid retrieval stack: GraphRAG on AWS Neptune for relationship-heavy sources (Jira, GitHub, Backstage, incident.io, docs) and live MCP for large, fast-changing, or permissioned sources (Confluence, Slack, Snowflake, Miro, Glean).',
-      'Designed and built its evaluation framework (golden test suite, LLM-as-judge, accuracy/cost/latency metrics, OpenTelemetry traces) to score answers and triage against baselines both offline and in production.',
-      'Shipped an <a href="https://aws.amazon.com/de/blogs/machine-learning/how-miro-uses-amazon-bedrock-to-boost-software-bug-routing-accuracy-and-improve-time-to-resolution-from-days-to-hours/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 500;">AI-powered LLM triage system</a> as its first use case (featured on the AWS Machine Learning Blog): improved routing accuracy from 60% to 89% and cut cost/ticket from ~$0.50 to ~$0.20 vs. an LLM + vector-store baseline; ~1,500 reports/month reach the owning team as ready Jira tickets in ~30s.',
-      'Led Miro\'s Backstage catalog for all 70+ engineering teams: 3.6K+ components among 60K+ entities (APIs, capabilities, resources, AI agents, teams, users), backing security, QA, and incident management.',
-      'Took monolith ownership from RFC to rollout: mapped server and client monoliths to team-owned components and an auto-generated API catalog (CODEOWNERS as source of truth), synced into incident.io.',
-      'Authored the SLO adoption RFC and onboarded 46 services, including core infrastructure and SRE services, onto SLO-based alerting to cut noisy alerts; established 24/7 on-call across 7 engineering teams.',
-      'Built frontend and backend integrations embedding Miro in Microsoft Teams, Google Meet, Zoom, and Slack alongside partner teams (TypeScript, React, Node.js), growing weekly active users by 200K+; co-presented with Google at its Workspace Developer Summit and represented Miro at Microsoft Build.',
-    ],
+    title: 'Staff Software Engineer',
+    location: 'Amsterdam',
+    summary:
+      'Miro Digital Twin (GraphRAG on AWS Neptune + live MCP, golden-set & LLM-as-judge evaluation framework, and workflows including LLM triage).',
   },
   {
-    company: 'CyberCube',
-    role: 'Senior Software Engineer',
+    period: 'Oct 2021 — Jul 2025',
+    company: 'Miro',
+    title: 'Senior Software Engineer',
+    location: 'Amsterdam',
+    summary:
+      'Backstage catalog & monolith ownership across 70+ teams, SLO adoption (46 services) & 24/7 on-call (7 teams), and partner integrations (Teams, Meet, Zoom, Slack).',
+  },
+  {
     period: 'Nov 2019 — Oct 2021',
-    location: 'Tallinn, Estonia',
-    highlights: [
-      'Built serverless cybersecurity risk-modeling services on AWS using Kotlin and GraalVM native image, reducing costs and improving performance.',
-      'Led and implemented the AngularJS-to-React migration of the core frontend, improving performance and maintainability.',
-      'Designed and rolled out a company-wide micro-frontend architecture, accelerating feature delivery and team autonomy.',
-    ],
+    company: 'CyberCube',
+    title: 'Senior Software Engineer',
+    location: 'Tallinn',
+    summary:
+      'Built serverless cybersecurity risk-modeling services on AWS (Kotlin, GraalVM native image); led AngularJS-to-React migration and company-wide micro-frontend architecture.',
   },
   {
-    company: 'GrabCAD',
-    role: 'Senior Software Engineer',
     period: 'Mar 2019 — Oct 2019',
-    location: 'Tallinn, Estonia',
-    highlights: [
-      'Built and launched GrabCAD\'s web-based WebGL viewer for complex 3D CAD models, serving its global engineering community.',
-    ],
+    company: 'GrabCAD',
+    title: 'Senior Software Engineer',
+    location: 'Tallinn',
+    summary:
+      'Built and launched GrabCAD’s web-based WebGL viewer for complex 3D CAD models.',
   },
   {
-    company: 'Omniva',
-    role: 'Full Stack Software Engineer',
     period: 'May 2018 — Mar 2019',
-    location: 'Tallinn, Estonia',
-    highlights: [
-      'Built and operated Java logistics microservices, including those powering the Baltics\' largest automated sorting line.',
-      'Diagnosed and resolved critical production issues in sorting and logistics systems, minimizing downtime across daily operations.',
-    ],
+    company: 'Omniva',
+    title: 'Full Stack Software Engineer',
+    location: 'Tallinn',
+    summary:
+      'Built and operated Java logistics microservices, including those for the Baltics’ largest automated sorting line.',
   },
   {
-    company: 'T-Systems',
-    role: 'Senior Software Engineer (from Feb 2017)',
     period: 'Jun 2013 — Apr 2018',
-    location: 'St. Petersburg, Russia',
-    highlights: [
-      'Grew from Junior to Senior Software Engineer delivering Deutsche Telekom enterprise software end to end — from architecture and implementation to testing and deployment.',
-      'Collaborated with stakeholders, QA, and management to prototype, integrate, and ship complex systems on schedule.',
-      'Mentored junior engineers and supported their onboarding and technical growth.',
-    ],
+    company: 'T-Systems',
+    title: 'Senior Software Engineer (from Feb 2017)',
+    location: 'St. Petersburg',
+    summary:
+      'Grew from Junior to Senior delivering Deutsche Telekom enterprise software; mentored engineers.',
   },
 ];
 ---
-<section id="experience">
+<section id="experience" class="section">
   <div class="container">
-    <div class="section-header fade-up">
-      <span class="section-label">// experience</span>
-      <h2 class="section-title">Where I've worked</h2>
-    </div>
+    <h2 class="section-kicker section-heading">Experience</h2>
 
-    <div class="jobs-grid stagger">
-      {jobs.map(({ company, role, period, location, current, highlights }, i) => (
-        <article class="card job-card fade-up" style={`--i: ${i}`}>
-          <div class="job-top">
-            <div class="job-meta">
-              <div class="job-company-row">
-                <h3 class="job-company">{company}</h3>
-                {current && <span class="current-badge"><span class="live-dot" aria-hidden="true"></span>Now</span>}
+    <div class="ledger">
+        {roles.map((role, i) => (
+          <div class:list={['ledger-row', { bordered: i > 0 }]}>
+            <span class="ledger-period mono">{role.period}</span>
+            <div>
+              <div class="ledger-head">
+                <strong>{role.company}</strong>
+                <span> · {role.title} · {role.location}</span>
               </div>
-              <p class="job-role">{role}</p>
-            </div>
-            <div class="job-time">
-              <p class="job-period mono">{period}</p>
-              <p class="job-location mono">{location}</p>
+              <p class="ledger-summary">{role.summary}</p>
             </div>
           </div>
-          <ul class="job-highlights">
-            {highlights.map((h) => <li set:html={h}></li>)}
-          </ul>
-        </article>
-      ))}
+        ))}
     </div>
   </div>
 </section>
 
 <style>
-  #experience { background: transparent; }
-  .section-header { margin-bottom: 3rem; }
-
-  .jobs-grid {
+  .ledger-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem;
-  }
-  .jobs-grid .job-card:first-child {
-    grid-column: 1 / -1;
+    grid-template-columns: 160px 1fr;
+    gap: 1.75rem;
+    padding: 1.15rem 0;
   }
 
-  .job-card { display: flex; flex-direction: column; gap: 1.1rem; }
-
-  .job-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    flex-wrap: wrap;
+  .ledger-row:first-child {
+    padding-top: 0;
   }
 
-  .job-company-row {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.2rem;
+  .ledger-row:last-child {
+    padding-bottom: 0;
   }
 
-  .job-company {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--text);
-    margin: 0;
+  .ledger-row.bordered {
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .current-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: 'Fira Mono', monospace;
-    font-size: 0.65rem;
-    font-weight: 500;
-    color: var(--teal);
-    background: var(--teal-dim);
-    border: 1px solid var(--teal-border);
-    padding: 0.15rem 0.5rem;
-    border-radius: 100px;
-    letter-spacing: 0.05em;
+  .ledger-period {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    padding-top: 0.15rem;
   }
 
-  .live-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--teal);
-    animation: pulse-dot 2s ease infinite;
-    flex-shrink: 0;
+  .ledger-head {
+    font-size: 0.925rem;
+    color: var(--ink-muted);
   }
 
-  .job-role {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--teal);
-    margin: 0;
+  .ledger-head strong {
+    color: var(--ink);
+    font-weight: 600;
   }
 
-  .job-time { text-align: right; flex-shrink: 0; }
-  .job-period {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    margin: 0;
-    white-space: nowrap;
-  }
-  .job-location {
-    font-size: 0.68rem;
-    color: var(--text-faint);
-    margin: 0.15rem 0 0;
-  }
-
-  .job-highlights {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin: 0; padding: 0;
-  }
-  .job-highlights li {
+  .ledger-summary {
+    margin-top: 0.3rem;
     font-size: 0.875rem;
-    color: var(--text-muted);
     line-height: 1.65;
-    padding-left: 1rem;
-    position: relative;
-  }
-  .job-highlights li::before {
-    content: '›';
-    position: absolute;
-    left: 0;
-    color: var(--teal);
-    font-weight: 700;
+    color: var(--ink-secondary);
   }
 
-  @media (max-width: 768px) {
-    .jobs-grid { grid-template-columns: 1fr; }
-    .jobs-grid .job-card:first-child { grid-column: auto; }
-    .job-time { text-align: left; }
+  @media (max-width: 640px) {
+    .ledger-row {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
   }
 </style>
