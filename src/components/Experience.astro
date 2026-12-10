@@ -2,19 +2,19 @@
 const jobs = [
   {
     company: 'Miro',
-    role: 'Staff Software Engineer',
+    role: 'Staff Software Engineer (Jul 2025 — Present) · Senior Software Engineer (Oct 2021 — Jul 2025)',
     period: 'Oct 2021 — Present',
     location: 'Amsterdam, Netherlands',
     current: true,
     highlights: [
-      'Led cross-functional initiatives to build a company-wide software catalog, establishing clear service ownership for 70+ engineering teams — enabling automations in QA, Security, DevEx and Incident Management.',
-      'Designed and led the implementation of a company brain using GraphRAG, unifying fragmented data and improving knowledge discovery across engineering, PM, support and leadership.',
-      'Implemented an <a href="https://aws.amazon.com/de/blogs/machine-learning/how-miro-uses-amazon-bedrock-to-boost-software-bug-routing-accuracy-and-improve-time-to-resolution-from-days-to-hours/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 500;">AI-powered triage system</a> using LLMs to automatically classify bug reports and feature requests and route them to the right team.',
-      'Established a 24/7 on-call process for 7 teams, enabling continuous support and improving operational stability of the Miro platform.',
-      'Partnered with Google, Microsoft, Zoom and Slack, contributing to integrations that grew weekly active users by over 200K.',
-      'Spoke as a technical speaker at the Google Workspace Developer Summit in Amsterdam; represented Miro as a featured partner at Microsoft Build in Seattle.',
-      'Mentored engineers and provided technical guidance across multiple teams.',
-      'Promoted to Staff Software Engineer in July 2025.',
+      'Created and led Miro Digital Twin (Python backend), an internal "company brain" with 300+ MAU (~50% of its ~600-person core audience across product, engineering, design, analytics, and marketing); built its React UI in Miro, also accessed via a Slack bot and Miro AI\'s Knowledge Base.',
+      'Architected a hybrid retrieval stack: GraphRAG on AWS Neptune for relationship-heavy sources (Jira, GitHub, Backstage, incident.io, docs) and live MCP for large, fast-changing, or permissioned sources (Confluence, Slack, Snowflake, Miro, Glean).',
+      'Designed and built its evaluation framework (golden test suite, LLM-as-judge, accuracy/cost/latency metrics, OpenTelemetry traces) to score answers and triage against baselines both offline and in production.',
+      'Shipped an <a href="https://aws.amazon.com/de/blogs/machine-learning/how-miro-uses-amazon-bedrock-to-boost-software-bug-routing-accuracy-and-improve-time-to-resolution-from-days-to-hours/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 500;">AI-powered LLM triage system</a> as its first use case (featured on the AWS Machine Learning Blog): improved routing accuracy from 60% to 89% and cut cost/ticket from ~$0.50 to ~$0.20 vs. an LLM + vector-store baseline; ~1,500 reports/month reach the owning team as ready Jira tickets in ~30s.',
+      'Led Miro\'s Backstage catalog for all 70+ engineering teams: 3.6K+ components among 60K+ entities (APIs, capabilities, resources, AI agents, teams, users), backing security, QA, and incident management.',
+      'Took monolith ownership from RFC to rollout: mapped server and client monoliths to team-owned components and an auto-generated API catalog (CODEOWNERS as source of truth), synced into incident.io.',
+      'Authored the SLO adoption RFC and onboarded 46 services, including core infrastructure and SRE services, onto SLO-based alerting to cut noisy alerts; established 24/7 on-call across 7 engineering teams.',
+      'Built frontend and backend integrations embedding Miro in Microsoft Teams, Google Meet, Zoom, and Slack alongside partner teams (TypeScript, React, Node.js), growing weekly active users by 200K+; co-presented with Google at its Workspace Developer Summit and represented Miro at Microsoft Build.',
     ],
   },
   {
@@ -23,9 +23,9 @@ const jobs = [
     period: 'Nov 2019 — Oct 2021',
     location: 'Tallinn, Estonia',
     highlights: [
-      'Designed and delivered high-performance serverless solutions with AWS, GraalVM and Kotlin, reducing costs and improving efficiency for cybersecurity risk modelling.',
-      'Led the migration of the core frontend from AngularJS to React, significantly improving performance and maintainability.',
-      'Introduced micro-frontend architecture company-wide, accelerating feature delivery and enabling team autonomy.',
+      'Built serverless cybersecurity risk-modeling services on AWS using Kotlin and GraalVM native image, reducing costs and improving performance.',
+      'Led and implemented the AngularJS-to-React migration of the core frontend, improving performance and maintainability.',
+      'Designed and rolled out a company-wide micro-frontend architecture, accelerating feature delivery and team autonomy.',
     ],
   },
   {
@@ -34,7 +34,7 @@ const jobs = [
     period: 'Mar 2019 — Oct 2019',
     location: 'Tallinn, Estonia',
     highlights: [
-      'Led the development and launch of a high-performance web-based 3D model viewer for GrabCAD\'s global engineering community, enabling seamless visualisation of complex CAD models.',
+      'Built and launched GrabCAD\'s web-based WebGL viewer for complex 3D CAD models, serving its global engineering community.',
     ],
   },
   {
@@ -43,20 +43,19 @@ const jobs = [
     period: 'May 2018 — Mar 2019',
     location: 'Tallinn, Estonia',
     highlights: [
-      'Built and deployed large-scale logistics systems, including the largest automated sorting line in the Baltic countries, using Java and microservices architecture.',
-      'Diagnosed and resolved critical issues in logistics and sorting systems, minimising downtime and keeping day-to-day operations running smoothly.',
+      'Built and operated Java logistics microservices, including those powering the Baltics\' largest automated sorting line.',
+      'Diagnosed and resolved critical production issues in sorting and logistics systems, minimizing downtime across daily operations.',
     ],
   },
   {
     company: 'T-Systems',
-    role: 'Senior Software Engineer',
+    role: 'Senior Software Engineer (from Feb 2017)',
     period: 'Jun 2013 — Apr 2018',
     location: 'St. Petersburg, Russia',
     highlights: [
-      'Led end-to-end delivery of enterprise solutions for Deutsche Telekom, covering architecture, development, testing and deployment.',
-      'Coordinated with stakeholders to prototype and integrate systems, consistently shipping on time and within budget.',
-      'Facilitated communication across engineering, QA and management teams to keep complex projects on track.',
-      'Mentored junior engineers and supported their onboarding and growth. Promoted to Senior Software Engineer in Feb 2017.',
+      'Grew from Junior to Senior Software Engineer delivering Deutsche Telekom enterprise software end to end — from architecture and implementation to testing and deployment.',
+      'Collaborated with stakeholders, QA, and management to prototype, integrate, and ship complex systems on schedule.',
+      'Mentored junior engineers and supported their onboarding and technical growth.',
     ],
   },
 ];
